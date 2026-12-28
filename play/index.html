@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>하루 4문제 두뇌 워밍업 — 웹 체험판 | 1분스낵</title>
+<meta name="description" content="회원가입 없이 웹에서 바로 체험하는 1분스낵 두뇌 워밍업! 하루 40초, 거꾸로 숫자·색깔 함정·초성 167문제·순간 격자 기억 4문제로 머리를 번쩍 깨워 보세요.">
+<meta name="theme-color" content="#FFF3D1">
+<link rel="canonical" href="https://year7911-hash.github.io/play/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1분스낵">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="하루 4문제 두뇌 워밍업 — 웹 체험판">
+<meta property="og:description" content="하루 40초, 거꾸로 숫자·색깔 함정·초성 167문제·순간 격자 기억 4문제로 머리를 번쩍 깨워 보세요!">
+<meta property="og:url" content="https://year7911-hash.github.io/play/">
+<meta property="og:image" content="https://year7911-hash.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/icon-1024.png">
+<style>
+  /*
+    시각적 컨셉:
+    햇빛 드는 주방 냉장고 메모 자석판(선명한 웜 옐로 + 코랄 자석 + 네이비 잉크)을 바탕으로 한
+    '두뇌 워밍업 카드 데크' — 1분스낵 채널의 네이비/골드 톤과 이어지면서도 밝고 시인성이 뛰어나
+    한눈에 읽히고 매일 아침 기분 좋게 여는 화면.
+  */
+  :root {
+    --bg: #FFF3D1;
+    --bg-deep: #F8DF9C;
+    --ink: #122042;
+    --ink-soft: #435070;
+    --card: #FFFFFF;
+    --gold: #FFB800;
+    --coral: #FF5D3A;
+    --mint: #16A36D;
+    --blue: #2563EB;
+    --stamp: #D93829;
+    --shadow: 0 8px 0 rgba(18, 32, 66, 0.14);
+    --btn-shadow: 0 5px 0 rgba(18, 32, 66, 0.25);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image: radial-gradient(rgba(18, 32, 66, 0.06) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .title-font {
+    font-family: Jua, Pretendard, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* 상단 헤더 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 2px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-mark {
+    font-family: Jua, sans-serif;
+    font-size: 15px;
+    background: var(--ink);
+    color: #FFE066;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .streak-pill {
+    font-size: 14px;
+    font-weight: 800;
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 3px 0 rgba(18, 32, 66, 0.16);
+  }
+
+  /* 상단 탭 (플레이 / 내 기록) */
+  .tabbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 4px;
+    box-shadow: 0 4px 0 rgba(18, 32, 66, 0.14);
+  }
+  .tab-btn {
+    min-height: 46px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: #FFE066;
+  }
+  .tab-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* 메인 보드 카드 */
+  .board {
+    background: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: 26px;
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-title {
+    font-family: Jua, sans-serif;
+    font-size: 32px;
+    line-height: 1.18;
+    margin: 0 0 8px;
+    color: var(--ink);
+    text-align: center;
+  }
+  .hero-sub {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .home-chips {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+  }
+  .mini-pill {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: #FFF9E6;
+    border: 2px dashed #C7A447;
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+  .mini-pill b {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  /* 난이도 칩 */
+  .diff-wrap {
+    margin-bottom: 16px;
+  }
+  .diff-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin-bottom: 7px;
+    text-align: center;
+  }
+  .diff-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .diff-chip {
+    min-height: 48px;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: Jua, sans-serif;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(18, 32, 66, 0.16);
+  }
+  .diff-chip.active {
+    background: var(--ink);
+    color: #FFE066;
+    box-shadow: 0 3px 0 rgba(18, 32, 66, 0.35);
+  }
+  .diff-chip:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(18, 32, 66, 0.16);
+  }
+  .diff-desc {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  /* 7일 출석 도장판 */
+  .stamp-card {
+    background: #FFF9E6;
+    border: 2.5px dashed #C7A447;
+    border-radius: 18px;
+    padding: 14px 10px 12px;
+    margin-bottom: 18px;
+  }
+  .stamp-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px;
+  }
+  .week-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .day-slot {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid #D9C68D;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #9A8B62;
+    position: relative;
+  }
+  .day-slot.today {
+    border-color: var(--ink);
+    color: var(--ink);
+    border-width: 2.5px;
+  }
+  .day-slot.stamped {
+    border-color: var(--stamp);
+    color: var(--stamp);
+    background: #FFF0EE;
+    font-family: Jua, sans-serif;
+    font-size: 16px;
+  }
+  .day-slot.stamped::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1.5px solid var(--stamp);
+    border-radius: 50%;
+    opacity: 0.65;
+  }
+  @keyframes stampPop {
+    0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+    60% { transform: scale(0.9) rotate(4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+  }
+  .stamp-animate {
+    animation: stampPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+  }
+
+  /* 4문제 예고 리스트 */
+  .preview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .preview-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 2px solid #E5E7EB;
+    border-radius: 16px;
+    background: #F9FAFB;
+  }
+  .step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--ink);
+    color: #FFE066;
+    font-family: Jua, sans-serif;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .preview-text strong {
+    display: block;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .preview-text span {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .bonus-tag {
+    font-style: normal;
+    font-family: Pretendard, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--coral);
+    border-radius: 999px;
+    padding: 2px 7px;
+    margin-left: 4px;
+    vertical-align: 2px;
+  }
+
+  /* 버튼 */
+  .btn-main {
+    width: 100%;
+    min-height: 56px;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: Jua, sans-serif;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: var(--btn-shadow);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .btn-main:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 rgba(18, 32, 66, 0.25);
+  }
+  .btn-sub {
+    width: 100%;
+    min-height: 48px;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: Pretendard, sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(18, 32, 66, 0.14);
+  }
+  .btn-sub:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(18, 32, 66, 0.14);
+  }
+  .btn-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #FFE8A3;
+    font-family: Jua, sans-serif;
+    font-size: 18px;
+    min-height: 52px;
+  }
+
+  /* 퀴즈 상단 진행 표시 */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .round-tag {
+    font-family: Jua, sans-serif;
+    font-size: 15px;
+    background: #EFF3FF;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .dots {
+    display: flex;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+  }
+  .dot.ok { background: var(--mint); border-color: var(--ink); }
+  .dot.bad { background: var(--coral); border-color: var(--ink); }
+  .dot.cur { background: var(--gold); border-color: var(--ink); }
+
+  .q-title {
+    font-family: Jua, sans-serif;
+    font-size: 25px;
+    text-align: center;
+    margin: 6px 0 8px;
+    line-height: 1.25;
+  }
+  .q-sub {
+    text-align: center;
+    font-size: 15px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin: 0 0 18px;
+  }
+
+  /* 타이머 바 */
+  .timer-wrap {
+    width: 100%;
+    height: 12px;
+    background: #ECEFF4;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--coral);
+    transition: width 0.1s linear;
+  }
+
+  /* 라운드 1: 숫자 & 키패드 */
+  .digit-display {
+    background: var(--ink);
+    color: #FFE066;
+    border-radius: 20px;
+    padding: 26px 12px;
+    text-align: center;
+    font-family: "Barlow Condensed", Jua, sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    margin-bottom: 16px;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .digit-display.input-mode {
+    background: #F4F6FB;
+    color: var(--ink);
+    border: 3px dashed var(--ink);
+    font-size: 40px;
+    letter-spacing: 0.1em;
+    min-height: 82px;
+    padding: 16px 12px;
+  }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .key-btn {
+    min-height: 54px;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: Jua, sans-serif;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(18, 32, 66, 0.16);
+  }
+  .key-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(18, 32, 66, 0.16);
+  }
+  .key-btn.act {
+    background: #FFE8A3;
+    font-family: Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  /* 라운드 2: 색깔 함정 */
+  .stroop-word {
+    background: #FFFDF7;
+    border: 3px solid var(--ink);
+    border-radius: 22px;
+    padding: 32px 12px;
+    text-align: center;
+    font-family: "Black Han Sans", Jua, sans-serif;
+    font-size: 62px;
+    margin-bottom: 18px;
+  }
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .choice-btn {
+    min-height: 62px;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: Jua, sans-serif;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(18, 32, 66, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+  }
+  .choice-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(18, 32, 66, 0.16);
+  }
+  .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+  }
+
+  /* 라운드 3: 초성 타일 */
+  .chosung-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 22px;
+  }
+  .cho-tile {
+    flex: 0 1 72px;
+    min-width: 0;
+    height: 78px;
+    border-radius: 18px;
+    background: var(--ink);
+    color: #FFE066;
+    font-family: Jua, sans-serif;
+    font-size: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 0 rgba(18, 32, 66, 0.25);
+  }
+
+  /* 라운드 4: 순간 격자 기억 */
+  .grid-board {
+    display: grid;
+    gap: 9px;
+    margin: 6px auto 4px;
+    max-width: 340px;
+  }
+  .grid-board.size-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-board.size-4 {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 360px;
+  }
+  .grid-cell {
+    aspect-ratio: 1;
+    min-height: 44px;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
+    background: #F4F6FB;
+    color: var(--ink);
+    font-family: Jua, sans-serif;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.12s, transform 0.12s;
+  }
+  .grid-cell.lit {
+    background: var(--gold);
+    transform: scale(1.06);
+    box-shadow: 0 0 0 4px rgba(255, 184, 0, 0.35);
+  }
+  .grid-cell.done {
+    background: var(--mint);
+    color: #FFFFFF;
+  }
+  .grid-cell.wrong {
+    background: var(--coral);
+    color: #FFFFFF;
+  }
+  .grid-cell.reveal {
+    background: #FFE8A3;
+    box-shadow: 0 0 0 4px rgba(217, 56, 41, 0.35);
+  }
+
+  /* 피드백 오버레이 배너 */
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2.5px solid var(--ink);
+    text-align: center;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .feedback.ok { background: #DCFCE7; color: #065F46; }
+  .feedback.bad { background: #FEE2E2; color: #991B1B; }
+
+  /* 결과 화면 */
+  .result-kicker {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .score-big {
+    text-align: center;
+    font-family: Jua, sans-serif;
+    font-size: 72px;
+    color: var(--ink);
+    line-height: 1;
+    margin: 6px 0 8px;
+  }
+  .score-big .score-unit {
+    font-size: 30px;
+    margin-left: 2px;
+  }
+  .result-badge {
+    display: inline-block;
+    margin: 0 auto 10px;
+    background: #FFF0EE;
+    color: var(--stamp);
+    border: 2.5px solid var(--stamp);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: Jua, sans-serif;
+    font-size: 20px;
+  }
+  .result-sub {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .round-res {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .rr {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .rr.ok { background: #DCFCE7; }
+  .rr.bad { background: #FEE2E2; }
+  .center { text-align: center; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .stat-row.two {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .stat-box {
+    background: #F4F6FB;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .stat-box strong {
+    display: block;
+    font-family: Jua, sans-serif;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .stat-box span {
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* 내 기록 탭 */
+  .sec-title {
+    font-family: Jua, sans-serif;
+    font-size: 25px;
+    text-align: center;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .record-note {
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: -8px 0 16px;
+  }
+  .record-note b {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .cal-weekdays span:first-child { color: var(--stamp); }
+  .cal-weekdays span:last-child { color: var(--blue); }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-cell {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    position: relative;
+  }
+  .cal-cell.blank { border: 0; }
+  .cal-cell.sun { color: var(--stamp); }
+  .cal-cell.sat { color: var(--blue); }
+  .cal-cell.today {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: #FFFFFF;
+    box-shadow: 0 2px 0 rgba(18, 32, 66, 0.16);
+  }
+  .cal-cell.stamped {
+    border-color: var(--stamp);
+    color: var(--stamp);
+    background: #FFF0EE;
+    font-family: Jua, sans-serif;
+    font-size: 17px;
+  }
+  .cal-cell.stamped::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1.5px solid var(--stamp);
+    border-radius: 9px;
+    opacity: 0.55;
+  }
+  .cal-cell.stamped.today {
+    border-color: var(--stamp);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  .cal-legend {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 0 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .chart-card {
+    background: #FFF9E6;
+    border: 2.5px dashed #C7A447;
+    border-radius: 18px;
+    padding: 14px 12px 12px;
+    margin-bottom: 18px;
+  }
+  .chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    align-items: end;
+    padding-top: 4px;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .bar-val {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    min-height: 16px;
+  }
+  .bar-track {
+    width: 100%;
+    height: 84px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .bar-fill {
+    width: 70%;
+    max-width: 26px;
+    border-radius: 8px;
+    background: var(--gold);
+    border: 2px solid var(--ink);
+    min-height: 6px;
+  }
+  .bar-col.today .bar-fill {
+    background: var(--coral);
+  }
+  .bar-col.empty .bar-fill {
+    background: transparent;
+    border: 2px dashed #C7A447;
+    height: 6px !important;
+    min-height: 6px;
+  }
+  .bar-day {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+  .bar-col.today .bar-day {
+    color: var(--stamp);
+  }
+
+  /* AdMob 배너 자리 — 네이티브 앱에서 admob-hook.js가 활성화하면 높이가 잡힌다 */
+  #admob-banner-anchor {
+    width: 100%;
+    height: 0;
+    flex-shrink: 0;
+  }
+  body.admob-banner-active #admob-banner-anchor {
+    height: 58px;
+  }
+
+  /* 웹 체험판 상단 홈 링크 (공식 사이트로 돌아가기) */
+  .site-home-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px;
+    text-decoration: none;
+    box-shadow: 0 2px 0 rgba(18, 32, 66, 0.16);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .site-home-link:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 rgba(18, 32, 66, 0.16);
+  }
+  .site-home-link:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+  }
+
+  .hidden { display: none !important; }
+  .toast {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mint);
+    min-height: 20px;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="site-home-link" href="../" title="1분스낵 공식 사이트 홈으로">← 홈으로</a>
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark">1분스낵</span>
+    </div>
+    <div class="streak-pill" id="streakPill">연속 0일</div>
+  </div>
+
+  <div class="tabbar" id="tabbar">
+    <button type="button" class="tab-btn active" id="tabPlay">플레이</button>
+    <button type="button" class="tab-btn" id="tabRecords">내 기록</button>
+  </div>
+
+  <!-- 홈 화면 -->
+  <section class="board" id="homeView">
+    <h1 class="hero-title">방금 뭐 하러 갔지?<br>하루 4문제 두뇌 워밍업</h1>
+    <p class="hero-sub">오늘의 4문제 워밍업으로 딱 40초 만에 머리를 번쩍 깨워 보세요!</p>
+
+    <div class="home-chips">
+      <span class="mini-pill">최고 컨디션 <b id="homeBest">–</b></span>
+      <span class="mini-pill">연속 출석 <b id="homeStreak">0일</b></span>
+    </div>
+
+    <div class="diff-wrap">
+      <div class="diff-label">난이도 선택</div>
+      <div class="diff-row" id="diffRow">
+        <button type="button" class="diff-chip" data-diff="easy">쉬움</button>
+        <button type="button" class="diff-chip" data-diff="normal">보통</button>
+        <button type="button" class="diff-chip" data-diff="master">고수</button>
+      </div>
+      <div class="diff-desc" id="diffDesc"></div>
+    </div>
+
+    <div class="stamp-card">
+      <div class="stamp-label">
+        <span>이번 주 출석 도장판</span>
+        <span id="weekCount">0 / 7일</span>
+      </div>
+      <div class="week-row" id="weekRowHome"></div>
+    </div>
+
+    <div class="preview-list">
+      <div class="preview-item">
+        <div class="step-num">1</div>
+        <div class="preview-text">
+          <strong>거꾸로 숫자 읽기</strong>
+          <span>잠깐 뜬 숫자를 뒤집어 눌러 보세요</span>
+        </div>
+      </div>
+      <div class="preview-item">
+        <div class="step-num">2</div>
+        <div class="preview-text">
+          <strong>색깔 함정</strong>
+          <span>글자 뜻에 속지 말고 잉크 색깔을 고르세요</span>
+        </div>
+      </div>
+      <div class="preview-item">
+        <div class="step-num">3</div>
+        <div class="preview-text">
+          <strong>초성 단어 퀴즈</strong>
+          <span>주제 힌트와 초성으로 정답을 맞히세요</span>
+        </div>
+      </div>
+      <div class="preview-item">
+        <div class="step-num">4</div>
+        <div class="preview-text">
+          <strong>순간 격자 기억 <em class="bonus-tag">보너스</em></strong>
+          <span>차례로 반짝인 칸을 같은 순서로 눌러요</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-main" id="startBtn">오늘의 4문제 시작!</button>
+  </section>
+
+  <!-- 퀴즈 화면 -->
+  <section class="board hidden" id="quizView">
+    <div class="progress-row">
+      <span class="round-tag" id="roundTag">1 / 4 · 거꾸로 숫자</span>
+      <div class="dots">
+        <div class="dot" id="dot0"></div>
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+      </div>
+    </div>
+    <div id="quizBody"></div>
+    <div id="feedbackBox"></div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="board hidden" id="resultView">
+    <div class="center">
+      <div class="result-kicker">오늘의 두뇌 컨디션 점수</div>
+      <div class="score-big" id="scoreBig">0<span class="score-unit">점</span></div>
+      <div class="result-badge" id="resultBadge">번쩍 깨어남 ⚡</div>
+      <div class="result-sub" id="resultSub">정답 0 / 4 · 0초 · 난이도 보통</div>
+      <div class="round-res" id="roundRes"></div>
+    </div>
+
+    <div class="stamp-card">
+      <div class="stamp-label">
+        <span>오늘 출석 도장</span>
+        <span id="weekCountRes">0 / 7일</span>
+      </div>
+      <div class="week-row" id="weekRowRes"></div>
+    </div>
+
+    <div class="stat-row two">
+      <div class="stat-box">
+        <strong id="resBest">0점</strong>
+        <span>최고 점수</span>
+      </div>
+      <div class="stat-box">
+        <strong id="resStreak">0일</strong>
+        <span>연속 출석</span>
+      </div>
+      <div class="stat-box">
+        <strong id="resPlays">0판</strong>
+        <span>누적 도전</span>
+      </div>
+      <div class="stat-box">
+        <strong id="resPerfect">0회</strong>
+        <span>만점 횟수</span>
+      </div>
+    </div>
+
+    <div class="btn-stack">
+      <button type="button" class="btn-main" id="retryBtn">새 문제로 한 판 더!</button>
+      <a class="btn-sub btn-card" id="cardBtn" download="brain-warmup-result.png" href="#">결과 카드 이미지로 저장</a>
+      <button type="button" class="btn-sub" id="shareBtn">결과 카톡용으로 복사하기</button>
+      <button type="button" class="btn-sub" id="homeBtn">홈으로 돌아가기</button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <!-- 내 기록 화면 -->
+  <section class="board hidden" id="recordsView">
+    <h2 class="sec-title">내 두뇌 기록</h2>
+
+    <div class="stat-row two">
+      <div class="stat-box">
+        <strong id="recBest">–</strong>
+        <span>최고 컨디션 점수</span>
+      </div>
+      <div class="stat-box">
+        <strong id="recStreak">0일</strong>
+        <span>연속 출석일</span>
+      </div>
+      <div class="stat-box">
+        <strong id="recPlays">0판</strong>
+        <span>누적 도전</span>
+      </div>
+      <div class="stat-box">
+        <strong id="recPerfect">0회</strong>
+        <span>만점 횟수</span>
+      </div>
+    </div>
+    <div class="record-note">최단 완주 기록 <b id="recBestTime">–</b> (4문제 만점 기준)</div>
+
+    <div class="stamp-card">
+      <div class="stamp-label">
+        <span id="calMonthLabel">이번 달 출석 달력</span>
+        <span id="calCount">0일 출석</span>
+      </div>
+      <div class="cal-weekdays">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span>빨간 도장 = 그날 워밍업 완료</span>
+        <span>굵은 테두리 = 오늘</span>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="stamp-label">
+        <span>최근 7일 컨디션 점수</span>
+        <span id="chartMax">기록 없음</span>
+      </div>
+      <div class="chart" id="chart"></div>
+    </div>
+
+    <button type="button" class="btn-main" id="recordsPlayBtn">플레이하러 가기</button>
+  </section>
+
+  <div id="admob-banner-anchor" aria-hidden="true"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DAYS = ["월", "화", "수", "목", "금", "토", "일"]; // 주간 도장판 (월요일 시작)
+  var DAYS_SUN = ["일", "월", "화", "수", "목", "금", "토"]; // 달력 (일요일 시작)
+  var TOTAL_ROUNDS = 4;
+  var ROUND_NAMES = ["거꾸로 숫자", "색깔 함정", "초성 퀴즈", "보너스 격자 기억"];
+  var COLORS = [
+    { name: "빨강", hex: "#E11D48" },
+    { name: "파랑", hex: "#2563EB" },
+    { name: "초록", hex: "#16A34A" },
+    { name: "노랑", hex: "#D97706" }
+  ];
+  var DIFFS = {
+    easy: {
+      label: "쉬움", revDigits: 4, revMs: 2800, stroopMs: 4500,
+      gridSize: 3, gridCells: 3, gridMs: 9000, choMs: 12000, bonus: 0,
+      desc: "거꾸로 4자리 · 색깔 4.5초 · 격자 3×3 3칸 · 초성 12초"
+    },
+    normal: {
+      label: "보통", revDigits: 5, revMs: 3200, stroopMs: 3500,
+      gridSize: 3, gridCells: 4, gridMs: 10000, choMs: 10000, bonus: 3,
+      desc: "거꾸로 5자리 · 색깔 3.5초 · 격자 3×3 4칸 · 초성 10초"
+    },
+    master: {
+      label: "고수", revDigits: 6, revMs: 3600, stroopMs: 2500,
+      gridSize: 4, gridCells: 5, gridMs: 12000, choMs: 8000, bonus: 6,
+      desc: "거꾸로 6자리 · 색깔 2.5초 · 격자 4×4 5칸 · 색 버튼 섞임"
+    }
+  };
+  var GRADES = [
+    { min: 88, label: "번쩍 깨어남", emoji: "⚡" },
+    { min: 72, label: "상쾌한 출발", emoji: "☕" },
+    { min: 58, label: "머리 스트레칭 중", emoji: "🧠" },
+    { min: 40, label: "기지개 켜는 중", emoji: "🌤️" },
+    { min: 0, label: "한 판 더 깨워 볼까요?", emoji: "😄" }
+  ];
+
+  // 초성 퀴즈 문제은행 (모든 정답·오답은 자연스러운 실제 한국어 명사, 초성 100% 검증 완료)
+  var QUIZ_CHOSUNG = [
+    // 과일 (9)
+    { cat: "과일", cho: ["ㅅ", "ㄱ"], ans: "사과", opts: ["사과", "수박", "딸기", "포도"] },
+    { cat: "과일", cho: ["ㅂ", "ㄴ", "ㄴ"], ans: "바나나", opts: ["바나나", "파인애플", "복숭아", "자두"] },
+    { cat: "과일", cho: ["ㅅ", "ㅂ"], ans: "수박", opts: ["수박", "참외", "멜론", "포도"] },
+    { cat: "과일", cho: ["ㅂ", "ㅅ", "ㅇ"], ans: "복숭아", opts: ["복숭아", "자두", "살구", "앵두"] },
+    { cat: "과일", cho: ["ㄸ", "ㄱ"], ans: "딸기", opts: ["딸기", "체리", "포도", "키위"] },
+    { cat: "과일", cho: ["ㅍ", "ㄷ"], ans: "포도", opts: ["포도", "자두", "앵두", "살구"] },
+    { cat: "과일", cho: ["ㅍ", "ㅇ", "ㅇ", "ㅍ"], ans: "파인애플", opts: ["파인애플", "바나나", "망고", "키위"] },
+    { cat: "과일", cho: ["ㅈ", "ㄷ"], ans: "자두", opts: ["자두", "살구", "앵두", "체리"] },
+    { cat: "과일", cho: ["ㅋ", "ㅇ"], ans: "키위", opts: ["키위", "망고", "체리", "레몬"] },
+
+    // 음식 (14)
+    { cat: "음식", cho: ["ㅂ", "ㅂ", "ㅂ"], ans: "비빔밥", opts: ["비빔밥", "볶음밥", "김밥", "덮밥"] },
+    { cat: "음식", cho: ["ㅁ", "ㅇ", "ㄱ"], ans: "미역국", opts: ["미역국", "된장국", "콩나물국", "북엇국"] },
+    { cat: "음식", cho: ["ㄷ", "ㅈ", "ㅉ", "ㄱ"], ans: "된장찌개", opts: ["된장찌개", "김치찌개", "부대찌개", "순두부찌개"] },
+    { cat: "음식", cho: ["ㄱ", "ㅊ", "ㅉ", "ㄱ"], ans: "김치찌개", opts: ["된장찌개", "김치찌개", "부대찌개", "순두부찌개"] },
+    { cat: "음식", cho: ["ㅂ", "ㄷ", "ㅉ", "ㄱ"], ans: "부대찌개", opts: ["된장찌개", "김치찌개", "부대찌개", "순두부찌개"] },
+    { cat: "음식", cho: ["ㅅ", "ㄷ", "ㅂ", "ㅉ", "ㄱ"], ans: "순두부찌개", opts: ["된장찌개", "김치찌개", "부대찌개", "순두부찌개"] },
+    { cat: "음식", cho: ["ㅂ", "ㄱ", "ㄱ"], ans: "불고기", opts: ["불고기", "갈비찜", "삼겹살", "제육볶음"] },
+    { cat: "음식", cho: ["ㅅ", "ㄱ", "ㅅ"], ans: "삼겹살", opts: ["삼겹살", "불고기", "갈비탕", "족발"] },
+    { cat: "음식", cho: ["ㄱ", "ㅂ", "ㅌ"], ans: "갈비탕", opts: ["갈비탕", "설렁탕", "삼계탕", "육개장"] },
+    { cat: "음식", cho: ["ㅅ", "ㄹ", "ㅌ"], ans: "설렁탕", opts: ["갈비탕", "설렁탕", "삼계탕", "육개장"] },
+    { cat: "음식", cho: ["ㅅ", "ㄱ", "ㅌ"], ans: "삼계탕", opts: ["갈비탕", "설렁탕", "삼계탕", "육개장"] },
+    { cat: "음식", cho: ["ㅇ", "ㄱ", "ㅈ"], ans: "육개장", opts: ["갈비탕", "설렁탕", "삼계탕", "육개장"] },
+    { cat: "음식", cho: ["ㅋ", "ㄴ", "ㅁ", "ㄱ"], ans: "콩나물국", opts: ["콩나물국", "미역국", "된장국", "북엇국"] },
+    { cat: "음식", cho: ["ㅈ", "ㅊ"], ans: "잡채", opts: ["잡채", "김치전", "해물파전", "계란말이"] },
+
+    // 분식 (6)
+    { cat: "분식", cho: ["ㄸ", "ㅂ", "ㅇ"], ans: "떡볶이", opts: ["떡볶이", "김밥", "순대", "라면"] },
+    { cat: "분식", cho: ["ㄱ", "ㅂ"], ans: "김밥", opts: ["김밥", "떡볶이", "순대", "어묵"] },
+    { cat: "분식", cho: ["ㅅ", "ㄷ"], ans: "순대", opts: ["순대", "김밥", "떡볶이", "만두"] },
+    { cat: "분식", cho: ["ㄹ", "ㅁ"], ans: "라면", opts: ["라면", "우동", "짜장면", "칼국수"] },
+    { cat: "분식", cho: ["ㅇ", "ㅁ"], ans: "어묵", opts: ["어묵", "순대", "만두", "김밥"] },
+    { cat: "분식", cho: ["ㅁ", "ㄷ"], ans: "만두", opts: ["만두", "순대", "어묵", "김밥"] },
+
+    // 겨울 간식 (3)
+    { cat: "겨울 간식", cho: ["ㅂ", "ㅇ", "ㅃ"], ans: "붕어빵", opts: ["붕어빵", "호떡", "군고구마", "계란빵"] },
+    { cat: "겨울 간식", cho: ["ㅎ", "ㄸ"], ans: "호떡", opts: ["호떡", "붕어빵", "군고구마", "계란빵"] },
+    { cat: "겨울 간식", cho: ["ㄱ", "ㄱ", "ㄱ", "ㅁ"], ans: "군고구마", opts: ["군고구마", "붕어빵", "호떡", "계란빵"] },
+
+    // 면 요리 (3)
+    { cat: "면 요리", cho: ["ㅋ", "ㄱ", "ㅅ"], ans: "칼국수", opts: ["칼국수", "잔치국수", "비빔국수", "막국수"] },
+    { cat: "면 요리", cho: ["ㅋ", "ㄱ", "ㅅ"], ans: "콩국수", opts: ["콩국수", "잔치국수", "비빔국수", "막국수"] },
+    { cat: "면 요리", cho: ["ㅇ", "ㄷ"], ans: "우동", opts: ["우동", "라면", "칼국수", "짜장면"] },
+
+    // 중화요리 (1)
+    { cat: "중화요리", cho: ["ㅉ", "ㅈ", "ㅁ"], ans: "짜장면", opts: ["짜장면", "짬뽕", "탕수육", "군만두"] },
+
+    // 동물 (21)
+    { cat: "동물", cho: ["ㄱ", "ㅇ", "ㅈ"], ans: "강아지", opts: ["강아지", "고양이", "다람쥐", "토끼"] },
+    { cat: "동물", cho: ["ㄱ", "ㅇ", "ㅇ"], ans: "고양이", opts: ["강아지", "고양이", "다람쥐", "토끼"] },
+    { cat: "동물", cho: ["ㄷ", "ㄹ", "ㅈ"], ans: "다람쥐", opts: ["강아지", "고양이", "다람쥐", "토끼"] },
+    { cat: "동물", cho: ["ㅌ", "ㄲ"], ans: "토끼", opts: ["강아지", "고양이", "다람쥐", "토끼"] },
+    { cat: "동물", cho: ["ㅅ", "ㅈ"], ans: "사자", opts: ["사자", "호랑이", "코끼리", "기린"] },
+    { cat: "동물", cho: ["ㅎ", "ㄹ", "ㅇ"], ans: "호랑이", opts: ["사자", "호랑이", "코끼리", "기린"] },
+    { cat: "동물", cho: ["ㅋ", "ㄲ", "ㄹ"], ans: "코끼리", opts: ["사자", "호랑이", "코끼리", "기린"] },
+    { cat: "동물", cho: ["ㄱ", "ㄹ"], ans: "기린", opts: ["사자", "호랑이", "코끼리", "기린"] },
+    { cat: "동물", cho: ["ㅍ", "ㄷ"], ans: "판다", opts: ["판다", "곰", "여우", "늑대"] },
+    { cat: "동물", cho: ["ㅇ", "ㅇ"], ans: "여우", opts: ["판다", "곰", "여우", "늑대"] },
+    { cat: "동물", cho: ["ㄴ", "ㄷ"], ans: "늑대", opts: ["판다", "곰", "여우", "늑대"] },
+    { cat: "동물", cho: ["ㅍ", "ㄱ"], ans: "펭귄", opts: ["펭귄", "타조", "독수리", "참새"] },
+    { cat: "동물", cho: ["ㅌ", "ㅈ"], ans: "타조", opts: ["펭귄", "타조", "독수리", "참새"] },
+    { cat: "동물", cho: ["ㄷ", "ㅅ", "ㄹ"], ans: "독수리", opts: ["펭귄", "타조", "독수리", "참새"] },
+    { cat: "동물", cho: ["ㅊ", "ㅅ"], ans: "참새", opts: ["펭귄", "타조", "독수리", "참새"] },
+    { cat: "동물", cho: ["ㄱ", "ㄹ"], ans: "고래", opts: ["고래", "상어", "문어", "거북이"] },
+    { cat: "동물", cho: ["ㅅ", "ㅇ"], ans: "상어", opts: ["고래", "상어", "문어", "거북이"] },
+    { cat: "동물", cho: ["ㅁ", "ㅇ"], ans: "문어", opts: ["고래", "상어", "문어", "거북이"] },
+    { cat: "동물", cho: ["ㄱ", "ㅁ"], ans: "개미", opts: ["개미", "나비", "잠자리", "무당벌레"] },
+    { cat: "동물", cho: ["ㄴ", "ㅂ"], ans: "나비", opts: ["개미", "나비", "잠자리", "무당벌레"] },
+    { cat: "동물", cho: ["ㅈ", "ㅈ", "ㄹ"], ans: "잠자리", opts: ["개미", "나비", "잠자리", "무당벌레"] },
+
+    // 여행지 (16)
+    { cat: "여행지", cho: ["ㅈ", "ㅈ", "ㄷ"], ans: "제주도", opts: ["제주도", "부산", "경주", "강릉"] },
+    { cat: "여행지", cho: ["ㅂ", "ㅅ"], ans: "부산", opts: ["제주도", "부산", "경주", "강릉"] },
+    { cat: "여행지", cho: ["ㄱ", "ㅈ"], ans: "경주", opts: ["제주도", "부산", "경주", "강릉"] },
+    { cat: "여행지", cho: ["ㄱ", "ㄹ"], ans: "강릉", opts: ["제주도", "부산", "경주", "강릉"] },
+    { cat: "여행지", cho: ["ㅅ", "ㅊ"], ans: "속초", opts: ["속초", "여수", "통영", "춘천"] },
+    { cat: "여행지", cho: ["ㅇ", "ㅅ"], ans: "여수", opts: ["속초", "여수", "통영", "춘천"] },
+    { cat: "여행지", cho: ["ㅌ", "ㅇ"], ans: "통영", opts: ["속초", "여수", "통영", "춘천"] },
+    { cat: "여행지", cho: ["ㅊ", "ㅊ"], ans: "춘천", opts: ["속초", "여수", "통영", "춘천"] },
+    { cat: "여행지", cho: ["ㅈ", "ㅈ"], ans: "전주", opts: ["전주", "청주", "원주", "파주"] },
+    { cat: "여행지", cho: ["ㅊ", "ㅈ"], ans: "청주", opts: ["전주", "청주", "원주", "파주"] },
+    { cat: "여행지", cho: ["ㄱ", "ㅂ", "ㄱ"], ans: "경복궁", opts: ["경복궁", "창덕궁", "덕수궁", "창경궁"] },
+    { cat: "여행지", cho: ["ㅅ", "ㅇ", "ㅅ"], ans: "설악산", opts: ["설악산", "한라산", "지리산", "북한산"] },
+    { cat: "여행지", cho: ["ㅎ", "ㄹ", "ㅅ"], ans: "한라산", opts: ["설악산", "한라산", "지리산", "북한산"] },
+    { cat: "여행지", cho: ["ㅈ", "ㄹ", "ㅅ"], ans: "지리산", opts: ["설악산", "한라산", "지리산", "북한산"] },
+    { cat: "여행지", cho: ["ㅂ", "ㅎ", "ㅅ"], ans: "북한산", opts: ["설악산", "한라산", "지리산", "북한산"] },
+    { cat: "여행지", cho: ["ㅎ", "ㅇ", "ㄷ"], ans: "해운대", opts: ["해운대", "광안리", "경포대", "송도"] },
+
+    // 생활용품 (24)
+    { cat: "생활용품", cho: ["ㄱ", "ㅇ"], ans: "거울", opts: ["거울", "베개", "이불", "수건"] },
+    { cat: "생활용품", cho: ["ㅂ", "ㄱ"], ans: "베개", opts: ["거울", "베개", "이불", "수건"] },
+    { cat: "생활용품", cho: ["ㅇ", "ㅂ"], ans: "이불", opts: ["거울", "베개", "이불", "수건"] },
+    { cat: "생활용품", cho: ["ㅅ", "ㄱ"], ans: "수건", opts: ["거울", "베개", "이불", "수건"] },
+    { cat: "생활용품", cho: ["ㄴ", "ㅈ", "ㄱ"], ans: "냉장고", opts: ["냉장고", "세탁기", "청소기", "전자레인지"] },
+    { cat: "생활용품", cho: ["ㅅ", "ㅌ", "ㄱ"], ans: "세탁기", opts: ["냉장고", "세탁기", "청소기", "전자레인지"] },
+    { cat: "생활용품", cho: ["ㅊ", "ㅅ", "ㄱ"], ans: "청소기", opts: ["냉장고", "세탁기", "청소기", "전자레인지"] },
+    { cat: "생활용품", cho: ["ㅈ", "ㅈ", "ㄹ", "ㅇ", "ㅈ"], ans: "전자레인지", opts: ["냉장고", "세탁기", "청소기", "전자레인지"] },
+    { cat: "생활용품", cho: ["ㅊ", "ㅅ"], ans: "칫솔", opts: ["칫솔", "치약", "비누", "샴푸"] },
+    { cat: "생활용품", cho: ["ㅊ", "ㅇ"], ans: "치약", opts: ["칫솔", "치약", "비누", "샴푸"] },
+    { cat: "생활용품", cho: ["ㅂ", "ㄴ"], ans: "비누", opts: ["칫솔", "치약", "비누", "샴푸"] },
+    { cat: "생활용품", cho: ["ㅅ", "ㅍ"], ans: "샴푸", opts: ["칫솔", "치약", "비누", "샴푸"] },
+    { cat: "생활용품", cho: ["ㅇ", "ㅅ"], ans: "우산", opts: ["우산", "장갑", "목도리", "모자"] },
+    { cat: "생활용품", cho: ["ㅈ", "ㄱ"], ans: "장갑", opts: ["우산", "장갑", "목도리", "모자"] },
+    { cat: "생활용품", cho: ["ㅁ", "ㄷ", "ㄹ"], ans: "목도리", opts: ["우산", "장갑", "목도리", "모자"] },
+    { cat: "생활용품", cho: ["ㅁ", "ㅈ"], ans: "모자", opts: ["우산", "장갑", "목도리", "모자"] },
+    { cat: "생활용품", cho: ["ㅅ", "ㄱ"], ans: "시계", opts: ["시계", "달력", "액자", "화분"] },
+    { cat: "생활용품", cho: ["ㄷ", "ㄹ"], ans: "달력", opts: ["시계", "달력", "액자", "화분"] },
+    { cat: "생활용품", cho: ["ㅇ", "ㅈ"], ans: "액자", opts: ["시계", "달력", "액자", "화분"] },
+    { cat: "생활용품", cho: ["ㅎ", "ㅂ"], ans: "화분", opts: ["시계", "달력", "액자", "화분"] },
+    { cat: "생활용품", cho: ["ㄴ", "ㅂ"], ans: "냄비", opts: ["냄비", "프라이팬", "주전자", "전기밥솥"] },
+    { cat: "생활용품", cho: ["ㅍ", "ㄹ", "ㅇ", "ㅍ"], ans: "프라이팬", opts: ["냄비", "프라이팬", "주전자", "전기밥솥"] },
+    { cat: "생활용품", cho: ["ㅈ", "ㅈ", "ㅈ"], ans: "주전자", opts: ["냄비", "프라이팬", "주전자", "전기밥솥"] },
+    { cat: "생활용품", cho: ["ㅈ", "ㄱ", "ㅂ", "ㅅ"], ans: "전기밥솥", opts: ["냄비", "프라이팬", "주전자", "전기밥솥"] },
+
+    // 교통 (13)
+    { cat: "교통", cho: ["ㅈ", "ㅎ", "ㅊ"], ans: "지하철", opts: ["지하철", "기차", "버스", "택시"] },
+    { cat: "교통", cho: ["ㄱ", "ㅊ"], ans: "기차", opts: ["지하철", "기차", "버스", "택시"] },
+    { cat: "교통", cho: ["ㅂ", "ㅅ"], ans: "버스", opts: ["지하철", "기차", "버스", "택시"] },
+    { cat: "교통", cho: ["ㅌ", "ㅅ"], ans: "택시", opts: ["지하철", "기차", "버스", "택시"] },
+    { cat: "교통", cho: ["ㅂ", "ㅎ", "ㄱ"], ans: "비행기", opts: ["비행기", "자동차", "오토바이", "배"] },
+    { cat: "교통", cho: ["ㅈ", "ㄷ", "ㅊ"], ans: "자동차", opts: ["비행기", "자동차", "오토바이", "배"] },
+    { cat: "교통", cho: ["ㅇ", "ㅌ", "ㅂ", "ㅇ"], ans: "오토바이", opts: ["비행기", "자동차", "오토바이", "배"] },
+    { cat: "교통", cho: ["ㅈ", "ㅈ", "ㄱ"], ans: "자전거", opts: ["자전거", "오토바이", "자동차", "비행기"] },
+    { cat: "교통", cho: ["ㄱ", "ㅊ", "ㅊ"], ans: "경찰차", opts: ["경찰차", "소방차", "구급차", "견인차"] },
+    { cat: "교통", cho: ["ㅅ", "ㅂ", "ㅊ"], ans: "소방차", opts: ["경찰차", "소방차", "구급차", "견인차"] },
+    { cat: "교통", cho: ["ㄱ", "ㄱ", "ㅊ"], ans: "구급차", opts: ["경찰차", "소방차", "구급차", "견인차"] },
+    { cat: "교통", cho: ["ㄱ", "ㅇ", "ㅊ"], ans: "견인차", opts: ["경찰차", "소방차", "구급차", "견인차"] },
+    { cat: "교통", cho: ["ㅎ", "ㄹ", "ㅋ", "ㅌ"], ans: "헬리콥터", opts: ["헬리콥터", "비행기", "자동차", "기차"] },
+
+    // 자연 (16)
+    { cat: "자연", cho: ["ㅁ", "ㅈ", "ㄱ"], ans: "무지개", opts: ["무지개", "구름", "번개", "노을"] },
+    { cat: "자연", cho: ["ㄱ", "ㄹ"], ans: "구름", opts: ["무지개", "구름", "번개", "노을"] },
+    { cat: "자연", cho: ["ㅂ", "ㄱ"], ans: "번개", opts: ["무지개", "구름", "번개", "노을"] },
+    { cat: "자연", cho: ["ㄴ", "ㅇ"], ans: "노을", opts: ["무지개", "구름", "번개", "노을"] },
+    { cat: "자연", cho: ["ㅅ", "ㄴ", "ㄱ"], ans: "소나기", opts: ["소나기", "안개", "태풍", "우박"] },
+    { cat: "자연", cho: ["ㅇ", "ㄱ"], ans: "안개", opts: ["소나기", "안개", "태풍", "우박"] },
+    { cat: "자연", cho: ["ㅌ", "ㅍ"], ans: "태풍", opts: ["소나기", "안개", "태풍", "우박"] },
+    { cat: "자연", cho: ["ㅇ", "ㅂ"], ans: "우박", opts: ["소나기", "안개", "태풍", "우박"] },
+    { cat: "자연", cho: ["ㅂ", "ㄷ"], ans: "바다", opts: ["바다", "호수", "산", "강"] },
+    { cat: "자연", cho: ["ㅎ", "ㅅ"], ans: "호수", opts: ["바다", "호수", "산", "강"] },
+    { cat: "자연", cho: ["ㄱ", "ㄱ"], ans: "계곡", opts: ["계곡", "폭포", "바다", "호수"] },
+    { cat: "자연", cho: ["ㅍ", "ㅍ"], ans: "폭포", opts: ["계곡", "폭포", "바다", "호수"] },
+    { cat: "자연", cho: ["ㄷ", "ㅍ"], ans: "단풍", opts: ["단풍", "벚꽃", "눈꽃", "해바라기"] },
+    { cat: "자연", cho: ["ㅂ", "ㄲ"], ans: "벚꽃", opts: ["단풍", "벚꽃", "눈꽃", "해바라기"] },
+    { cat: "자연", cho: ["ㄴ", "ㄲ"], ans: "눈꽃", opts: ["단풍", "벚꽃", "눈꽃", "해바라기"] },
+    { cat: "자연", cho: ["ㅎ", "ㅂ", "ㄹ", "ㄱ"], ans: "해바라기", opts: ["단풍", "벚꽃", "눈꽃", "해바라기"] },
+
+    // 스포츠 (18)
+    { cat: "스포츠", cho: ["ㅊ", "ㄱ"], ans: "축구", opts: ["축구", "야구", "농구", "배구"] },
+    { cat: "스포츠", cho: ["ㅇ", "ㄱ"], ans: "야구", opts: ["축구", "야구", "농구", "배구"] },
+    { cat: "스포츠", cho: ["ㄴ", "ㄱ"], ans: "농구", opts: ["축구", "야구", "농구", "배구"] },
+    { cat: "스포츠", cho: ["ㅂ", "ㄱ"], ans: "배구", opts: ["축구", "야구", "농구", "배구"] },
+    { cat: "스포츠", cho: ["ㅅ", "ㅇ"], ans: "수영", opts: ["수영", "달리기", "줄넘기", "등산"] },
+    { cat: "스포츠", cho: ["ㄷ", "ㄹ", "ㄱ"], ans: "달리기", opts: ["수영", "달리기", "줄넘기", "등산"] },
+    { cat: "스포츠", cho: ["ㅈ", "ㄴ", "ㄱ"], ans: "줄넘기", opts: ["수영", "달리기", "줄넘기", "등산"] },
+    { cat: "스포츠", cho: ["ㄷ", "ㅅ"], ans: "등산", opts: ["수영", "달리기", "줄넘기", "등산"] },
+    { cat: "스포츠", cho: ["ㅌ", "ㄱ", "ㄷ"], ans: "태권도", opts: ["태권도", "유도", "검도", "복싱"] },
+    { cat: "스포츠", cho: ["ㅇ", "ㄷ"], ans: "유도", opts: ["태권도", "유도", "검도", "복싱"] },
+    { cat: "스포츠", cho: ["ㄱ", "ㄷ"], ans: "검도", opts: ["태권도", "유도", "검도", "복싱"] },
+    { cat: "스포츠", cho: ["ㅂ", "ㅅ"], ans: "복싱", opts: ["태권도", "유도", "검도", "복싱"] },
+    { cat: "스포츠", cho: ["ㅂ", "ㄹ"], ans: "볼링", opts: ["볼링", "당구", "탁구", "골프"] },
+    { cat: "스포츠", cho: ["ㄷ", "ㄱ"], ans: "당구", opts: ["볼링", "당구", "탁구", "골프"] },
+    { cat: "스포츠", cho: ["ㅌ", "ㄱ"], ans: "탁구", opts: ["볼링", "당구", "탁구", "골프"] },
+    { cat: "스포츠", cho: ["ㄱ", "ㅍ"], ans: "골프", opts: ["볼링", "당구", "탁구", "골프"] },
+    { cat: "스포츠", cho: ["ㅂ", "ㄷ", "ㅁ", "ㅌ"], ans: "배드민턴", opts: ["배드민턴", "탁구", "테니스", "배구"] },
+    { cat: "스포츠", cho: ["ㅌ", "ㄴ", "ㅅ"], ans: "테니스", opts: ["배드민턴", "탁구", "테니스", "배구"] },
+
+    // 학용품 (11)
+    { cat: "학용품", cho: ["ㅈ", "ㅇ", "ㄱ"], ans: "지우개", opts: ["지우개", "연필", "공책", "가위"] },
+    { cat: "학용품", cho: ["ㅇ", "ㅍ"], ans: "연필", opts: ["지우개", "연필", "공책", "가위"] },
+    { cat: "학용품", cho: ["ㄱ", "ㅊ"], ans: "공책", opts: ["지우개", "연필", "공책", "가위"] },
+    { cat: "학용품", cho: ["ㄱ", "ㅇ"], ans: "가위", opts: ["지우개", "연필", "공책", "가위"] },
+    { cat: "학용품", cho: ["ㅍ", "ㅌ"], ans: "필통", opts: ["필통", "공책", "연필", "지우개"] },
+    { cat: "학용품", cho: ["ㅋ", "ㄹ", "ㅍ", "ㅅ"], ans: "크레파스", opts: ["크레파스", "물감", "파스텔", "색연필"] },
+    { cat: "학용품", cho: ["ㅅ", "ㅇ", "ㅍ"], ans: "색연필", opts: ["크레파스", "물감", "파스텔", "색연필"] },
+    { cat: "학용품", cho: ["ㅁ", "ㄱ"], ans: "물감", opts: ["크레파스", "물감", "파스텔", "색연필"] },
+    { cat: "학용품", cho: ["ㅍ", "ㅅ", "ㅌ"], ans: "파스텔", opts: ["크레파스", "물감", "파스텔", "색연필"] },
+    { cat: "학용품", cho: ["ㄷ", "ㅎ", "ㅈ"], ans: "도화지", opts: ["도화지", "스케치북", "공책", "필통"] },
+    { cat: "학용품", cho: ["ㅅ", "ㅋ", "ㅊ", "ㅂ"], ans: "스케치북", opts: ["도화지", "스케치북", "공책", "필통"] },
+
+    // 채소 (12)
+    { cat: "채소", cho: ["ㅇ", "ㅇ"], ans: "오이", opts: ["오이", "호박", "당근", "양파"] },
+    { cat: "채소", cho: ["ㅎ", "ㅂ"], ans: "호박", opts: ["오이", "호박", "당근", "양파"] },
+    { cat: "채소", cho: ["ㄷ", "ㄱ"], ans: "당근", opts: ["오이", "호박", "당근", "양파"] },
+    { cat: "채소", cho: ["ㅇ", "ㅍ"], ans: "양파", opts: ["오이", "호박", "당근", "양파"] },
+    { cat: "채소", cho: ["ㅂ", "ㅊ"], ans: "배추", opts: ["배추", "상추", "양배추", "시금치"] },
+    { cat: "채소", cho: ["ㅅ", "ㅊ"], ans: "상추", opts: ["배추", "상추", "양배추", "시금치"] },
+    { cat: "채소", cho: ["ㅇ", "ㅂ", "ㅊ"], ans: "양배추", opts: ["배추", "상추", "양배추", "시금치"] },
+    { cat: "채소", cho: ["ㅅ", "ㄱ", "ㅊ"], ans: "시금치", opts: ["배추", "상추", "양배추", "시금치"] },
+    { cat: "채소", cho: ["ㄱ", "ㅈ"], ans: "감자", opts: ["감자", "고구마", "토마토", "옥수수"] },
+    { cat: "채소", cho: ["ㄱ", "ㄱ", "ㅁ"], ans: "고구마", opts: ["감자", "고구마", "토마토", "옥수수"] },
+    { cat: "채소", cho: ["ㅌ", "ㅁ", "ㅌ"], ans: "토마토", opts: ["감자", "고구마", "토마토", "옥수수"] },
+    { cat: "채소", cho: ["ㅇ", "ㅅ", "ㅅ"], ans: "옥수수", opts: ["감자", "고구마", "토마토", "옥수수"] }
+  ];
+
+  // 사운드 (AudioContext 안전 체크)
+  var audioCtx = null;
+  function beep(freq, dur, type) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = type || "sine";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  // 저장 유틸 (항목별 별도 key, 로드 시에는 읽기만 함)
+  function lsGet(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function readNum(k) {
+    return parseInt(lsGet(k) || "0", 10) || 0;
+  }
+
+  // 날짜 유틸
+  function dateKey(d) {
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+  function todayKey() {
+    return "stamp_" + dateKey(new Date());
+  }
+  function getWeekDates() {
+    var now = new Date();
+    var dow = (now.getDay() + 6) % 7; // 월=0 .. 일=6
+    var mon = new Date(now);
+    mon.setDate(now.getDate() - dow);
+    var list = [];
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(mon);
+      d.setDate(mon.getDate() + i);
+      list.push({ label: DAYS[i], key: "stamp_" + dateKey(d), isToday: i === dow });
+    }
+    return list;
+  }
+  function calcStreak() {
+    var count = 0;
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    if (lsGet("stamp_" + dateKey(d)) !== "1") d.setDate(d.getDate() - 1);
+    while (lsGet("stamp_" + dateKey(d)) === "1") {
+      count++;
+      d.setDate(d.getDate() - 1);
+      if (count > 3700) break;
+    }
+    return count;
+  }
+
+  // 주간 도장판 렌더
+  function renderWeek(elId, countId, animateToday) {
+    var row = document.getElementById(elId);
+    if (!row) return;
+    var dates = getWeekDates();
+    var count = 0;
+    row.innerHTML = "";
+    dates.forEach(function (item) {
+      var stamped = lsGet(item.key) === "1";
+      if (stamped) count++;
+      var div = document.createElement("div");
+      div.className = "day-slot" + (item.isToday ? " today" : "") + (stamped ? " stamped" : "");
+      if (stamped && item.isToday && animateToday) div.classList.add("stamp-animate");
+      div.textContent = stamped ? "완!" : item.label;
+      row.appendChild(div);
+    });
+    var countEl = countId ? document.getElementById(countId) : null;
+    if (countEl) countEl.textContent = count + " / 7일";
+  }
+
+  function updateTopbar() {
+    var s = calcStreak();
+    document.getElementById("streakPill").textContent = "연속 " + s + "일";
+  }
+
+  // 상태
+  var view = "home";
+  var diffKey = "normal";
+  var round = 0;
+  var results = [null, null, null, null];
+  var answerTimes = [0, 0, 0, 0];
+  var answerStartAt = 0;
+  var startedAt = 0;
+  var timerId = null;
+  var timeouts = [];
+  var locked = false;
+  var lastResult = null;
+
+  var homeView = document.getElementById("homeView");
+  var quizView = document.getElementById("quizView");
+  var resultView = document.getElementById("resultView");
+  var recordsView = document.getElementById("recordsView");
+  var tabbar = document.getElementById("tabbar");
+  var tabPlay = document.getElementById("tabPlay");
+  var tabRecords = document.getElementById("tabRecords");
+  var quizBody = document.getElementById("quizBody");
+  var feedbackBox = document.getElementById("feedbackBox");
+  var roundTag = document.getElementById("roundTag");
+
+  // 저장된 난이도 선호 불러오기 (쓰기 없음)
+  (function initDiff() {
+    var saved = lsGet("diff_pref");
+    if (saved && DIFFS[saved]) diffKey = saved;
+  })();
+
+  function diff() {
+    return DIFFS[diffKey];
+  }
+
+  function renderDiffUI() {
+    var chips = document.querySelectorAll(".diff-chip");
+    for (var i = 0; i < chips.length; i++) {
+      var chip = chips[i];
+      if (chip.getAttribute("data-diff") === diffKey) chip.classList.add("active");
+      else chip.classList.remove("active");
+    }
+    document.getElementById("diffDesc").textContent = diff().desc;
+  }
+
+  function renderHome() {
+    renderWeek("weekRowHome", "weekCount", false);
+    var best = readNum("best_score");
+    document.getElementById("homeBest").textContent = best > 0 ? best + "점" : "–";
+    document.getElementById("homeStreak").textContent = "연속 " + calcStreak() + "일";
+    updateTopbar();
+  }
+
+  function renderMonthCalendar(now) {
+    var y = now.getFullYear();
+    var m = now.getMonth();
+    var firstDow = new Date(y, m, 1).getDay(); // 0=일
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var todayStr = dateKey(now);
+    document.getElementById("calMonthLabel").textContent = y + "년 " + (m + 1) + "월 출석 달력";
+    var grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+    var stampedCount = 0;
+    var i;
+    for (i = 0; i < firstDow; i++) {
+      var blank = document.createElement("div");
+      blank.className = "cal-cell blank";
+      grid.appendChild(blank);
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dt = new Date(y, m, d);
+      var key = "stamp_" + dateKey(dt);
+      var stamped = lsGet(key) === "1";
+      var isToday = dateKey(dt) === todayStr;
+      var dow = dt.getDay();
+      if (stamped) stampedCount++;
+      var cell = document.createElement("div");
+      var cls = "cal-cell";
+      if (dow === 0) cls += " sun";
+      else if (dow === 6) cls += " sat";
+      if (isToday) cls += " today";
+      if (stamped) cls += " stamped";
+      cell.className = cls;
+      cell.textContent = String(d);
+      grid.appendChild(cell);
+    }
+    document.getElementById("calCount").textContent = stampedCount + "일 출석";
+  }
+
+  function renderScoreChart(now) {
+    var chart = document.getElementById("chart");
+    chart.innerHTML = "";
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var max = 0;
+    var hasAny = false;
+    var days = [];
+    for (var i = 6; i >= 0; i--) {
+      var dt = new Date(today);
+      dt.setDate(today.getDate() - i);
+      var raw = lsGet("score_" + dateKey(dt));
+      var val = (raw === null || raw === "") ? null : (parseInt(raw, 10) || 0);
+      if (val !== null) {
+        hasAny = true;
+        if (val > max) max = val;
+      }
+      days.push({ dt: dt, val: val, isToday: i === 0 });
+    }
+    document.getElementById("chartMax").textContent = hasAny ? "최고 " + max + "점" : "기록 없음";
+    days.forEach(function (day) {
+      var col = document.createElement("div");
+      col.className = "bar-col" + (day.isToday ? " today" : "") + (day.val === null ? " empty" : "");
+      var v = document.createElement("div");
+      v.className = "bar-val";
+      v.textContent = day.val === null ? "–" : String(day.val);
+      var track = document.createElement("div");
+      track.className = "bar-track";
+      var fill = document.createElement("div");
+      fill.className = "bar-fill";
+      if (day.val !== null) fill.style.height = Math.max(6, Math.min(100, day.val)) + "%";
+      track.appendChild(fill);
+      var dl = document.createElement("div");
+      dl.className = "bar-day";
+      dl.textContent = day.isToday ? "오늘" : DAYS_SUN[day.dt.getDay()];
+      col.appendChild(v);
+      col.appendChild(track);
+      col.appendChild(dl);
+      chart.appendChild(col);
+    });
+  }
+
+  function renderRecords() {
+    var now = new Date();
+    var best = readNum("best_score");
+    document.getElementById("recBest").textContent = best > 0 ? best + "점" : "–";
+    document.getElementById("recStreak").textContent = calcStreak() + "일";
+    document.getElementById("recPlays").textContent = readNum("total_plays") + "판";
+    document.getElementById("recPerfect").textContent = readNum("total_perfects") + "회";
+    var bestTime = readNum("best_time");
+    document.getElementById("recBestTime").textContent = bestTime > 0 ? bestTime + "초" : "–";
+    renderMonthCalendar(now);
+    renderScoreChart(now);
+    updateTopbar();
+  }
+
+  function showView(name) {
+    view = name;
+    homeView.classList.toggle("hidden", name !== "home");
+    quizView.classList.toggle("hidden", name !== "quiz");
+    resultView.classList.toggle("hidden", name !== "result");
+    recordsView.classList.toggle("hidden", name !== "records");
+    tabbar.classList.toggle("hidden", name === "quiz");
+    tabPlay.classList.toggle("active", name === "home" || name === "result");
+    tabRecords.classList.toggle("active", name === "records");
+    if (name === "home") renderHome();
+    if (name === "records") renderRecords();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  // 타이머 관리
+  function clearTimer() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+  function schedule(fn, ms) {
+    var id = setTimeout(fn, ms);
+    timeouts.push(id);
+    return id;
+  }
+  function clearTimers() {
+    clearTimer();
+    timeouts.forEach(function (id) { clearTimeout(id); });
+    timeouts = [];
+  }
+
+  function updateDots() {
+    for (var i = 0; i < TOTAL_ROUNDS; i++) {
+      var el = document.getElementById("dot" + i);
+      if (!el) continue;
+      el.className = "dot";
+      if (results[i] === true) el.classList.add("ok");
+      else if (results[i] === false) el.classList.add("bad");
+      else if (i === round) el.classList.add("cur");
+    }
+  }
+
+  function finishRound(ok, msg) {
+    if (locked) return;
+    locked = true;
+    if (answerStartAt) {
+      answerTimes[round] = Math.max(0.1, (Date.now() - answerStartAt) / 1000);
+      answerStartAt = 0;
+    }
+    clearTimers();
+    results[round] = ok;
+    updateDots();
+    beep(ok ? 660 : 220, ok ? 0.16 : 0.22, ok ? "triangle" : "sawtooth");
+    feedbackBox.innerHTML = '<div class="feedback ' + (ok ? "ok" : "bad") + '">' + (ok ? "⭕ " : "❌ ") + msg + "</div>";
+    schedule(function () {
+      feedbackBox.innerHTML = "";
+      locked = false;
+      round++;
+      if (round < TOTAL_ROUNDS) startRound(round);
+      else showResult();
+    }, 1050);
+  }
+
+  function startRound(r) {
+    clearTimers();
+    locked = false;
+    answerStartAt = 0;
+    feedbackBox.innerHTML = "";
+    roundTag.textContent = (r + 1) + " / " + TOTAL_ROUNDS + " · " + ROUND_NAMES[r];
+    updateDots();
+    if (r === 0) startReverseRound();
+    else if (r === 1) startStroopRound();
+    else if (r === 2) startChosungRound();
+    else startGridRound();
+  }
+
+  // 1번: 거꾸로 숫자
+  function startReverseRound() {
+    var D = diff();
+    var n = D.revDigits;
+    var digits = [];
+    for (var i = 0; i < n; i++) digits.push(String(Math.floor(Math.random() * 9) + 1));
+    var orig = digits.join("");
+    var rev = digits.slice().reverse().join("");
+    var input = "";
+
+    quizBody.innerHTML =
+      '<div class="q-title">숫자를 잘 기억하세요!</div>' +
+      '<div class="q-sub">잠시 뒤 <strong>거꾸로</strong> 눌러야 해요 (' + n + "자리)</div>" +
+      '<div class="timer-wrap"><div class="timer-bar" id="tBar"></div></div>' +
+      '<div class="digit-display" id="numBox">' + orig + "</div>";
+
+    var showMs = D.revMs;
+    var t0 = Date.now();
+    timerId = setInterval(function () {
+      var left = Math.max(0, 1 - (Date.now() - t0) / showMs);
+      var bar = document.getElementById("tBar");
+      if (bar) bar.style.width = (left * 100) + "%";
+      if (left <= 0) {
+        clearTimers();
+        quizBody.innerHTML =
+          '<div class="q-title">방금 숫자를 거꾸로!</div>' +
+          '<div class="q-sub">' + n + "자리를 뒤에서부터 차례대로 눌러 주세요</div>" +
+          '<div class="digit-display input-mode" id="inBox">' + "_".repeat(n) + "</div>" +
+          '<div class="keypad" id="kp"></div>';
+        answerStartAt = Date.now();
+        var kp = document.getElementById("kp");
+        var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "지우기", "0", "확인"];
+        var submit = function () {
+          finishRound(input === rev, input === rev ? "정답! " + orig + " → " + rev : "아쉽네요! 정답은 " + rev);
+        };
+        keys.forEach(function (k) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "key-btn" + (k.length > 1 ? " act" : "");
+          b.textContent = k;
+          b.onclick = function () {
+            if (locked) return;
+            beep(480, 0.05);
+            if (k === "지우기") {
+              input = input.slice(0, -1);
+            } else if (k === "확인") {
+              if (input.length === n) submit();
+              return;
+            } else if (input.length < n) {
+              input += k;
+            }
+            var inBox = document.getElementById("inBox");
+            if (inBox) inBox.textContent = (input + "_".repeat(n)).slice(0, n);
+            if (input.length === n) submit();
+          };
+          kp.appendChild(b);
+        });
+      }
+    }, 60);
+  }
+
+  // 2번: 색깔 함정 (Stroop)
+  function startStroopRound() {
+    var D = diff();
+    var wordIdx = Math.floor(Math.random() * COLORS.length);
+    var inkIdx = Math.floor(Math.random() * COLORS.length);
+    if (inkIdx === wordIdx) inkIdx = (inkIdx + 1) % COLORS.length;
+    var word = COLORS[wordIdx];
+    var ink = COLORS[inkIdx];
+    var isMaster = diffKey === "master";
+    var bgStyle = "";
+    if (isMaster && Math.random() < 0.5) {
+      var cands = COLORS.filter(function (c) { return c.name !== ink.name; });
+      var bg = cands[Math.floor(Math.random() * cands.length)];
+      bgStyle = "background:" + bg.hex + "24;";
+    }
+
+    quizBody.innerHTML =
+      '<div class="q-title">글자가 아닌 <span style="color:var(--coral)">색깔</span>을 고르세요!</div>' +
+      '<div class="q-sub">' + (D.stroopMs / 1000).toFixed(1) + "초 안에 빠르게 눌러 보세요</div>" +
+      '<div class="timer-wrap"><div class="timer-bar" id="tBar"></div></div>' +
+      '<div class="stroop-word" style="color:' + ink.hex + ";" + bgStyle + '">' + word.name + "</div>" +
+      '<div class="choice-grid" id="cGrid"></div>';
+    answerStartAt = Date.now();
+
+    var choices = COLORS.slice();
+    if (isMaster) choices.sort(function () { return Math.random() - 0.5; });
+    var grid = document.getElementById("cGrid");
+    choices.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice-btn";
+      b.innerHTML = '<span class="swatch" style="background:' + c.hex + '"></span>' + c.name;
+      b.onclick = function () {
+        var ok = c.name === ink.name;
+        finishRound(ok, ok ? "빠르세요! 정답은 " + ink.name + "색" : "함정에 걸렸어요! 정답은 " + ink.name + "색");
+      };
+      grid.appendChild(b);
+    });
+
+    var limit = D.stroopMs;
+    var t0 = Date.now();
+    timerId = setInterval(function () {
+      var left = Math.max(0, 1 - (Date.now() - t0) / limit);
+      var bar = document.getElementById("tBar");
+      if (bar) bar.style.width = (left * 100) + "%";
+      if (left <= 0) finishRound(false, "시간 초과! 정답은 " + ink.name + "색");
+    }, 60);
+  }
+
+  // 3번: 초성 퀴즈
+  function startChosungRound() {
+    var D = diff();
+    var q = QUIZ_CHOSUNG[Math.floor(Math.random() * QUIZ_CHOSUNG.length)];
+    var shuffled = q.opts.slice().sort(function () { return Math.random() - 0.5; });
+    var sec = Math.round(D.choMs / 1000);
+
+    quizBody.innerHTML =
+      '<div class="q-title">힌트: ' + q.cat + "</div>" +
+      '<div class="q-sub">초성에 맞는 단어를 ' + sec + "초 안에 골라 주세요!</div>" +
+      '<div class="timer-wrap"><div class="timer-bar" id="tBar"></div></div>' +
+      '<div class="chosung-row">' + q.cho.map(function (ch) { return '<div class="cho-tile">' + ch + "</div>"; }).join("") + "</div>" +
+      '<div class="choice-grid" id="oGrid"></div>';
+    answerStartAt = Date.now();
+
+    var grid = document.getElementById("oGrid");
+    shuffled.forEach(function (opt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice-btn";
+      b.textContent = opt;
+      b.onclick = function () {
+        var ok = opt === q.ans;
+        finishRound(ok, ok ? "딱 맞혔어요! 정답은 '" + q.ans + "'" : "정답은 '" + q.ans + "'였어요!");
+      };
+      grid.appendChild(b);
+    });
+
+    var limit = D.choMs;
+    var t0 = Date.now();
+    timerId = setInterval(function () {
+      var left = Math.max(0, 1 - (Date.now() - t0) / limit);
+      var bar = document.getElementById("tBar");
+      if (bar) bar.style.width = (left * 100) + "%";
+      if (left <= 0) finishRound(false, "시간 초과! 정답은 '" + q.ans + "'");
+    }, 80);
+  }
+
+  // 4번(보너스): 순간 격자 기억
+  function startGridRound() {
+    var D = diff();
+    var n = D.gridSize;
+    var flashCells = D.gridCells;
+    var totalCells = n * n;
+    var seq = [];
+    while (seq.length < flashCells) {
+      var pick = Math.floor(Math.random() * totalCells);
+      if (seq.indexOf(pick) === -1) seq.push(pick);
+    }
+
+    quizBody.innerHTML =
+      '<div class="q-title">반짝이는 칸을 기억하세요!</div>' +
+      '<div class="q-sub" id="gridSub">차례로 ' + flashCells + "칸이 반짝여요</div>" +
+      '<div class="timer-wrap"><div class="timer-bar" id="tBar"></div></div>' +
+      '<div class="grid-board size-' + n + '" id="gridBoard"></div>';
+
+    var board = document.getElementById("gridBoard");
+    var cells = [];
+    for (var i = 0; i < totalCells; i++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "grid-cell";
+      b.disabled = true;
+      board.appendChild(b);
+      cells.push(b);
+    }
+
+    var onFlash = 520;
+    var gap = 180;
+    var totalFlash = flashCells * onFlash + (flashCells - 1) * gap;
+    var t0 = Date.now();
+    timerId = setInterval(function () {
+      var bar = document.getElementById("tBar");
+      if (bar) bar.style.width = Math.min(100, ((Date.now() - t0) / totalFlash) * 100) + "%";
+    }, 60);
+
+    seq.forEach(function (idx, order) {
+      schedule(function () {
+        cells[idx].classList.add("lit");
+        beep(520 + order * 60, 0.12, "triangle");
+      }, order * (onFlash + gap));
+      schedule(function () {
+        cells[idx].classList.remove("lit");
+      }, order * (onFlash + gap) + onFlash);
+    });
+
+    schedule(function () {
+      clearTimer();
+      var sub = document.getElementById("gridSub");
+      if (sub) sub.textContent = "같은 순서로 " + flashCells + "칸을 눌러 주세요!";
+      var bar = document.getElementById("tBar");
+      if (bar) bar.style.width = "100%";
+      cells.forEach(function (c) { c.disabled = false; });
+      answerStartAt = Date.now();
+
+      var tapIdx = 0;
+      var limit = D.gridMs;
+      var t1 = Date.now();
+      timerId = setInterval(function () {
+        var left = Math.max(0, 1 - (Date.now() - t1) / limit);
+        var b2 = document.getElementById("tBar");
+        if (b2) b2.style.width = (left * 100) + "%";
+        if (left <= 0) finishRound(false, "시간 초과! " + flashCells + "칸 기억에 도전해 보세요");
+      }, 60);
+
+      cells.forEach(function (c, idx) {
+        c.onclick = function () {
+          if (locked || tapIdx >= flashCells) return;
+          if (idx === seq[tapIdx]) {
+            beep(620, 0.07, "triangle");
+            c.classList.add("done");
+            c.textContent = String(tapIdx + 1);
+            tapIdx++;
+            if (tapIdx === flashCells) finishRound(true, "완벽해요! " + flashCells + "칸 순서를 맞혔어요");
+          } else {
+            c.classList.add("wrong");
+            var rightCell = cells[seq[tapIdx]];
+            if (rightCell) rightCell.classList.add("reveal");
+            finishRound(false, "아쉽네요! " + (tapIdx + 1) + "번째 칸은 여기였어요");
+          }
+        };
+      });
+    }, totalFlash + 120);
+  }
+
+  // 결과 카드 캔버스 (1080 x 1080)
+  function roundRectPath(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function fitFont(g, text, maxWidth, weight, startSize, family, minSize) {
+    var size = startSize;
+    while (size > minSize) {
+      g.font = weight + " " + size + "px " + family;
+      if (g.measureText(text).width <= maxWidth) break;
+      size -= 2;
+    }
+    return size;
+  }
+  function buildResultCard(r) {
+    var c = document.createElement("canvas");
+    c.width = 1080;
+    c.height = 1080;
+    var g = c.getContext("2d");
+    if (!g) return "";
+    var F_TITLE = "Jua, Pretendard, sans-serif";
+    var F_BODY = "Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif";
+
+    // 배경 (웜 옐로 + 도트)
+    g.fillStyle = "#FFF3D1";
+    g.fillRect(0, 0, 1080, 1080);
+    g.fillStyle = "rgba(18, 32, 66, 0.06)";
+    for (var yy = 26; yy < 1080; yy += 44) {
+      for (var xx = 26; xx < 1080; xx += 44) {
+        g.beginPath();
+        g.arc(xx, yy, 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+
+    // 흰색 보드
+    roundRectPath(g, 56, 56, 968, 968, 64);
+    g.fillStyle = "#FFFFFF";
+    g.fill();
+    g.lineWidth = 14;
+    g.strokeStyle = "#122042";
+    g.stroke();
+
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+
+    // 상단 왼쪽 1분스낵 마크
+    roundRectPath(g, 116, 112, 232, 66, 33);
+    g.fillStyle = "#122042";
+    g.fill();
+    g.fillStyle = "#FFE066";
+    g.font = "400 36px " + F_TITLE;
+    g.fillText("1분스낵", 232, 147);
+
+    // 상단 오른쪽 오늘 날짜
+    var now = new Date();
+    var dateText = now.getFullYear() + "." + (now.getMonth() + 1) + "." + now.getDate() + " (" + DAYS_SUN[now.getDay()] + ")";
+    g.fillStyle = "#435070";
+    g.textAlign = "right";
+    g.font = "700 34px " + F_BODY;
+    g.fillText(dateText, 964, 147);
+
+    // 타이틀
+    g.textAlign = "center";
+    g.fillStyle = "#122042";
+    var title = "하루 4문제 두뇌 워밍업";
+    var ts = fitFont(g, title, 820, "400", 66, F_TITLE, 40);
+    g.font = "400 " + ts + "px " + F_TITLE;
+    g.fillText(title, 540, 286);
+
+    // 서브
+    g.fillStyle = "#435070";
+    g.font = "700 38px " + F_BODY;
+    g.fillText("오늘의 두뇌 컨디션 점수", 540, 364);
+
+    // 네이비 점수 보드
+    roundRectPath(g, 180, 408, 720, 292, 52);
+    g.fillStyle = "#122042";
+    g.fill();
+    var scoreText = r.score + "점";
+    var ss = fitFont(g, scoreText, 600, "400", 190, F_TITLE, 90);
+    g.fillStyle = "#FFE066";
+    g.font = "400 " + ss + "px " + F_TITLE;
+    g.fillText(scoreText, 540, 548);
+    var gs = fitFont(g, r.grade.label, 620, "400", 52, F_TITLE, 32);
+    g.fillStyle = "#FFFFFF";
+    g.font = "400 " + gs + "px " + F_TITLE;
+    g.fillText(r.grade.label, 540, 650);
+
+    // 4문제 O/X 도트
+    var xs = [540 - 198, 540 - 66, 540 + 66, 540 + 198];
+    var cy = 782;
+    var rad = 44;
+    for (var i = 0; i < TOTAL_ROUNDS; i++) {
+      var ok = !!r.results[i];
+      g.beginPath();
+      g.arc(xs[i], cy, rad, 0, Math.PI * 2);
+      g.fillStyle = ok ? "#16A36D" : "#FF5D3A";
+      g.fill();
+      g.lineWidth = 8;
+      g.strokeStyle = "#122042";
+      g.stroke();
+      g.fillStyle = "#FFFFFF";
+      g.font = "400 56px " + F_TITLE;
+      g.fillText(ok ? "O" : "X", xs[i], cy + 3);
+      g.fillStyle = "#435070";
+      g.font = "700 28px " + F_BODY;
+      g.fillText(String(i + 1), xs[i], 862);
+    }
+
+    // 요약 줄
+    g.fillStyle = "#122042";
+    var summary = "정답 " + r.correct + "/" + TOTAL_ROUNDS + " · " + r.elapsed + "초 · 연속 " + r.streak + "일";
+    var sms = fitFont(g, summary, 820, "400", 46, F_TITLE, 28);
+    g.font = "400 " + sms + "px " + F_TITLE;
+    g.fillText(summary, 540, 930);
+
+    // 하단 문구
+    g.fillStyle = "#435070";
+    g.font = "700 30px " + F_BODY;
+    g.fillText("매일 아침 1분, 두뇌 워밍업", 540, 984);
+
+    return c.toDataURL("image/png");
+  }
+
+  function showResult() {
+    var D = diff();
+    var correct = results.filter(Boolean).length;
+    var elapsed = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+    var totalAnswer = answerTimes.reduce(function (a, b) { return a + b; }, 0);
+    var avg = totalAnswer / TOTAL_ROUNDS;
+    var speedRatio = Math.max(0, Math.min(1, (10 - avg) / 7.5));
+    var accuracy = (correct / TOTAL_ROUNDS) * 78;
+    var speedBonus = 16 * speedRatio * (correct / TOTAL_ROUNDS);
+    var diffBonus = D.bonus * (correct / TOTAL_ROUNDS);
+    var score = Math.max(0, Math.min(100, Math.round(accuracy + speedBonus + diffBonus)));
+    var grade = GRADES[GRADES.length - 1];
+    for (var i = 0; i < GRADES.length; i++) {
+      if (score >= GRADES[i].min) { grade = GRADES[i]; break; }
+    }
+
+    var dateStr = dateKey(new Date());
+    var plays = readNum("total_plays") + 1;
+    var perfects = readNum("total_perfects") + (correct === TOTAL_ROUNDS ? 1 : 0);
+    var prevBest = readNum("best_score");
+    var newBest = score > prevBest;
+    var prevTodayScore = readNum("score_" + dateStr);
+    var bestTime = readNum("best_time");
+    var newTimeBest = false;
+
+    // 사용자 액션(완료) 시에만 저장
+    lsSet(todayKey(), "1");
+    lsSet("total_plays", String(plays));
+    lsSet("total_perfects", String(perfects));
+    if (newBest) lsSet("best_score", String(score));
+    if (score > prevTodayScore) lsSet("score_" + dateStr, String(score));
+    if (correct === TOTAL_ROUNDS && (bestTime === 0 || elapsed < bestTime)) {
+      lsSet("best_time", String(elapsed));
+      newTimeBest = true;
+    }
+
+    var finalBest = Math.max(prevBest, score);
+    var streak = calcStreak();
+
+    lastResult = {
+      score: score,
+      grade: grade,
+      correct: correct,
+      elapsed: elapsed,
+      diffKey: diffKey,
+      diffLabel: D.label,
+      results: results.slice(),
+      streak: streak,
+      newBest: newBest,
+      newTimeBest: newTimeBest
+    };
+
+    document.getElementById("scoreBig").innerHTML = score + '<span class="score-unit">점</span>';
+    document.getElementById("resultBadge").textContent = grade.label + " " + grade.emoji;
+    var subText = "정답 " + correct + " / " + TOTAL_ROUNDS + " · " + elapsed + "초 · 난이도 " + D.label;
+    if (newBest && prevBest > 0) subText += " · 🎉 신기록!";
+    if (newTimeBest) subText += " · ⚡ 최단 완주!";
+    document.getElementById("resultSub").textContent = subText;
+    document.getElementById("roundRes").innerHTML = results.map(function (ok, idx) {
+      var nm = ROUND_NAMES[idx].replace("보너스 ", "");
+      return '<span class="rr ' + (ok ? "ok" : "bad") + '">' + (idx + 1) + ". " + nm + " " + (ok ? "⭕" : "❌") + "</span>";
+    }).join("");
+
+    document.getElementById("resBest").textContent = finalBest + "점";
+    document.getElementById("resStreak").textContent = streak + "일";
+    document.getElementById("resPlays").textContent = plays + "판";
+    document.getElementById("resPerfect").textContent = perfects + "회";
+
+    renderWeek("weekRowRes", "weekCountRes", true);
+    renderWeek("weekRowHome", "weekCount", false);
+    updateTopbar();
+
+    var cardLink = document.getElementById("cardBtn");
+    try {
+      var dataUrl = buildResultCard(lastResult);
+      cardLink.setAttribute("href", dataUrl || "#");
+    } catch (e) {
+      cardLink.setAttribute("href", "#");
+    }
+
+    var toast = document.getElementById("toast");
+    toast.textContent = "";
+    toast.style.userSelect = "";
+    toast.style.webkitUserSelect = "";
+    toast.style.background = "";
+    toast.style.border = "";
+    toast.style.borderRadius = "";
+    toast.style.padding = "";
+    toast.style.color = "";
+    toast.style.whiteSpace = "";
+
+    showView("result");
+  }
+
+  function startGame() {
+    clearTimers();
+    round = 0;
+    results = [null, null, null, null];
+    answerTimes = [0, 0, 0, 0];
+    answerStartAt = 0;
+    startedAt = Date.now();
+    lastResult = null;
+    showView("quiz");
+    startRound(0);
+  }
+
+  // 이벤트 연결
+  document.getElementById("startBtn").onclick = startGame;
+  document.getElementById("retryBtn").onclick = startGame;
+  document.getElementById("homeBtn").onclick = function () {
+    clearTimers();
+    showView("home");
+  };
+  document.getElementById("recordsPlayBtn").onclick = function () {
+    showView("home");
+  };
+  tabPlay.onclick = function () {
+    if (view === "quiz") return;
+    clearTimers();
+    showView("home");
+  };
+  tabRecords.onclick = function () {
+    if (view === "quiz") return;
+    clearTimers();
+    showView("records");
+  };
+
+  var diffChips = document.querySelectorAll(".diff-chip");
+  for (var di = 0; di < diffChips.length; di++) {
+    (function (btn) {
+      btn.onclick = function () {
+        if (view === "quiz") return;
+        var key = btn.getAttribute("data-diff");
+        if (!DIFFS[key]) return;
+        diffKey = key;
+        lsSet("diff_pref", key); // 사용자가 칩을 눌렀을 때만 저장
+        renderDiffUI();
+        beep(520, 0.05);
+      };
+    })(diffChips[di]);
+  }
+
+  document.getElementById("cardBtn").onclick = function (e) {
+    var a = e.currentTarget;
+    var href = a.getAttribute("href");
+    if (!href || href === "#" || href.indexOf("data:image/png") !== 0) {
+      e.preventDefault();
+    }
+    // href가 준비됐으면 기본 <a download> 동작으로 공유 시트를 연다
+  };
+
+  document.getElementById("shareBtn").onclick = function () {
+    if (!lastResult) return;
+    var r = lastResult;
+    var icons = r.results.map(function (ok) { return ok ? "🟢" : "⚪"; }).join("");
+    var text =
+      "[하루 4문제 두뇌 워밍업]\n" +
+      "오늘 두뇌 컨디션: " + r.score + "점 (" + r.grade.label + " " + r.grade.emoji + ")\n" +
+      "정답 " + r.correct + "/" + TOTAL_ROUNDS + " " + icons + " · 난이도 " + r.diffLabel + " · " + r.elapsed + "초\n" +
+      "연속 출석 " + r.streak + "일!";
+    var toast = document.getElementById("toast");
+    toast.style.userSelect = "text";
+    toast.style.webkitUserSelect = "text";
+    toast.style.background = "#FFF9E6";
+    toast.style.border = "2px dashed #C7A447";
+    toast.style.borderRadius = "12px";
+    toast.style.padding = "10px 12px";
+    toast.style.color = "#122042";
+    toast.style.whiteSpace = "pre-line";
+    toast.textContent = "길게 눌러 복사하세요 👇\n" + text;
+  };
+
+  // 초기화 (읽기만)
+  renderDiffUI();
+  renderHome();
+  showView("home");
+})();
+</script>
+</body>
+</html>

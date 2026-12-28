@@ -1,0 +1,42 @@
+{
+  "site": "https://year7911-hash.github.io",
+  "blog_path": "/blog/",
+  "posts_dir": "blog/posts/",
+  "updated": "2026-12-28",
+  "note": "새 글을 추가할 때는 blog/posts/<slug>.html 을 만들고 이 배열 맨 앞에 객체 하나를 추가한 뒤 sitemap.xml과 blog/index.html·홈 최신 글 카드에 반영합니다. 날짜는 YYYY-MM-DD 형식입니다.",
+  "posts": [
+    {
+      "slug": "morning-brain-exercises",
+      "title": "하루 40초, 아침에 머리 깨우는 두뇌 습관 4가지 (거꾸로 숫자·색깔·초성·기억)",
+      "date": "2026-12-28",
+      "summary": "일어나자마자 40초면 끝나는 아침 루틴. 거꾸로 숫자·색깔 함정·초성 낱말·순간 격자 기억을 10초씩 가볍게 해 보세요.",
+      "tags": ["아침 습관", "두뇌 워밍업", "루틴"],
+      "category": "두뇌 워밍업",
+      "url": "/blog/posts/morning-brain-exercises.html",
+      "reading_minutes": 5,
+      "published": true
+    },
+    {
+      "slug": "korean-chosung-quiz-30",
+      "title": "가족·친구랑 바로 푸는 무료 초성 퀴즈 모음 30선 (힌트·정답 포함)",
+      "date": "2026-12-28",
+      "summary": "과일·채소·음식·동물·자연·생활용품까지 주제별 초성 퀴즈 30개. 힌트를 읽고 정답을 맞혀 보세요. 초성 100% 검증 완료.",
+      "tags": ["초성 퀴즈", "가족 놀이", "무료"],
+      "category": "초성 퀴즈",
+      "url": "/blog/posts/korean-chosung-quiz-30.html",
+      "reading_minutes": 7,
+      "published": true
+    },
+    {
+      "slug": "reverse-digit-memory-tips",
+      "title": "거꾸로 숫자 기억력 게임, 처음엔 4자리부터! 집중력 유지하는 연습법",
+      "date": "2026-12-28",
+      "summary": "4자리 2.8초부터 시작해 5자리·6자리로 늘리는 단계별 연습법과 두 자리씩 묶어 읽는 꿀팁, 자주 하는 실수까지.",
+      "tags": ["거꾸로 숫자", "기억력 게임", "연습법"],
+      "category": "기억력 게임",
+      "url": "/blog/posts/reverse-digit-memory-tips.html",
+      "reading_minutes": 5,
+      "published": true
+    }
+  ]
+}

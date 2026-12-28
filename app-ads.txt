@@ -1,0 +1,2 @@
+# Google AdMob app-ads.txt placeholder for 1분스낵 (하루 4문제 두뇌 워밍업)
+# TODO: 애드몹 승인 후 아래 형식 한 줄 추가: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

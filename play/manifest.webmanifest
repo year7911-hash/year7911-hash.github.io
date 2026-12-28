@@ -1,0 +1,27 @@
+{
+  "name": "하루 4문제 두뇌 워밍업",
+  "short_name": "두뇌워밍업",
+  "description": "하루 40초, 거꾸로 숫자·색깔 함정·초성·순간 기억 4문제로 머리를 깨우는 두뇌 워밍업",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#FFF3D1",
+  "background_color": "#FFF3D1",
+  "icons": [
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
