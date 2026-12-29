@@ -2,9 +2,20 @@
   "site": "https://year7911-hash.github.io",
   "blog_path": "/blog/",
   "posts_dir": "blog/posts/",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "새 글을 추가할 때는 blog/posts/<slug>.html 을 만들고 이 배열 맨 앞에 객체 하나를 추가한 뒤 sitemap.xml과 blog/index.html·홈 최신 글 카드에 반영합니다. 날짜는 YYYY-MM-DD 형식입니다.",
   "posts": [
+    {
+      "slug": "saja-chosung-quiz-20",
+      "title": "사자성어 초성 퀴즈 20선 — 2027 새해 덕담·다짐 사자성어 (힌트·뜻·정답)",
+      "date": "2026-12-29",
+      "summary": "2027년 새해 덕담·다짐에 어울리는 사자성어 20개를 초성 퀴즈로 풀어 봐요. 쉬움·보통·어려움 3단계, 힌트와 한자·뜻, 정답표까지 담았어요.",
+      "tags": ["사자성어", "초성 퀴즈", "새해 덕담"],
+      "category": "초성 퀴즈",
+      "url": "/blog/posts/saja-chosung-quiz-20.html",
+      "reading_minutes": 8,
+      "published": true
+    },
     {
       "slug": "morning-brain-exercises",
       "title": "하루 40초, 아침에 머리 깨우는 두뇌 습관 4가지 (거꾸로 숫자·색깔·초성·기억)",
