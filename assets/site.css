@@ -385,3 +385,19 @@ a { color: inherit; }
 .footer-note strong { color: var(--ink); font-weight: 800; }
 .footer-copy { margin-top: 12px; font-weight: 700; color: var(--ink); }
 .footer-brand { font-family: var(--font-title); font-size: 18px; color: var(--ink); margin: 0 0 6px; }
+
+/* ---------- 블로그 하단 유튜브 쇼츠 유입 박스 ---------- */
+.yt-teaser {
+  background-color: var(--ink);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  border: 3px solid var(--ink); border-radius: 22px;
+  padding: 18px 16px; margin: 24px 0; text-align: center;
+  color: #FFFFFF; box-shadow: var(--shadow);
+}
+.yt-teaser .eyebrow { background: var(--gold); color: var(--ink); }
+.yt-teaser h3 { font-family: var(--font-title); font-weight: 400; font-size: 21px; color: var(--gold-soft); margin: 8px 0 4px; }
+.yt-teaser p { color: #C7D5F7; font-size: 14px; font-weight: 500; margin: 0 0 12px; }
+.yt-teaser .btn-row { gap: 8px; margin-top: 10px; }
+.yt-teaser .btn { flex: 1 1 200px; max-width: 300px; background: var(--gold); border-color: var(--gold-soft); color: var(--ink); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); }
+.yt-teaser .btn.secondary { background: #FFFFFF; }
