@@ -2,9 +2,20 @@
   "site": "https://year7911-hash.github.io",
   "blog_path": "/blog/",
   "posts_dir": "blog/posts/",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "새 글을 추가할 때는 blog/posts/<slug>.html 을 만들고 이 배열 맨 앞에 객체 하나를 추가한 뒤 sitemap.xml과 blog/index.html·홈 최신 글 카드에 반영합니다. 날짜는 YYYY-MM-DD 형식입니다.",
   "posts": [
+    {
+      "slug": "2027-minimum-wage-take-home-pay",
+      "title": "2027년 최저임금 10,700원 — 월급 2,236,300원 실수령액과 4대보험 요율 (1월 1일 적용)",
+      "date": "2027-01-01",
+      "summary": "2027년 최저임금은 시급 10,700원, 월급 2,236,300원(209시간)으로 1월 1일부터 적용돼요. 국민연금 5.0%·고용보험 1.0%·장기요양 13.90%로 바뀐 4대보험 요율과 실수령액 1,980,980원 계산, 주휴수당·비과세 식대·알바 체크포인트를 공식 자료로 정리했어요.",
+      "tags": ["최저임금", "2027 최저임금", "실수령액", "4대보험 요율"],
+      "category": "절약·생활정보",
+      "url": "/blog/posts/2027-minimum-wage-take-home-pay.html",
+      "reading_minutes": 9,
+      "published": true
+    },
     {
       "slug": "2027-car-tax-jan-prepayment",
       "title": "2027년 자동차세 1월 연납 — ‘5% 할인’이 아니라 4.58%인 이유와 신청·납부 방법 (1월 16일~2월 1일)",
